@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 2026
   shutdown: graceful                # stop accepting new requests, finish in-flight ones
   error:
     include-stacktrace: never
@@ -26,7 +26,7 @@ spring:
   # PostgreSQL + HikariCP
   # ---------------------------------------------------------------
   datasource:
-    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:splitwise}?reWriteBatchedInserts=true}
+    url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
