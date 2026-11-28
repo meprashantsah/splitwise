@@ -60,6 +60,16 @@ spring:
     locations: classpath:db/migration
 
   # ---------------------------------------------------------------
+  # It converts the client's ?page=1 into Spring's internal page 0 before your controller receives the Pageable.
+  # ---------------------------------------------------------------
+  data:
+    web:
+      pageable:
+        one-indexed-parameters: true
+        default-page-size: 20
+        max-page-size: 100
+
+  # ---------------------------------------------------------------
   # Graceful shutdown: max time Spring waits for in-flight work
   # in each shutdown phase before forcing exit
   # ---------------------------------------------------------------
@@ -70,6 +80,9 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+
+  jackson:
+    time-zone: UTC
 
 # ---------------------------------------------------------------
 # Actuator: health + liveness/readiness probes for Docker/K8s

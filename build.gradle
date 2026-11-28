@@ -46,6 +46,12 @@ dependencies {
 
 }
 
+// Run the JVM in UTC no matter where it is started (laptop in IST, CI, cloud server)
+tasks.named('bootRun') {
+	jvmArgs '-Duser.timezone=UTC'
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
+	systemProperty 'user.timezone', 'UTC'   // tests don't go through main(), so set it here too
 }
